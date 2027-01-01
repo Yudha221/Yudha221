@@ -3,6 +3,7 @@ import { readFile, rename, unlink, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { fetchLatestCommits } from './services/github.service.js';
 import { fetchJakartaWeather } from './services/weather.service.js';
+import { jakartaTime } from './utils/jakarta-time.js';
 import { mapWeather } from './utils/weather-mapper.js';
 
 const templatePath = new URL('./templates/room-template.svg', import.meta.url);
@@ -44,17 +45,19 @@ function renderCommits(commits) {
       </g>`;
 }
 
-export function renderRoom(template, current, commits) {
+export function renderRoom(template, current, commits, timestamp = Date.now()) {
+  const clock = jakartaTime(timestamp);
   const weather = mapWeather(current.weather_code);
   const reading = `${current.temperature_2m.toFixed(1)}°C · ${weather.label}`;
-  const updated = `Jakarta · ${current.time.slice(11)} WIB`;
   const values = {
     theme: current.is_day === 1 ? 'day' : 'night',
     rain: weather.rain ? 'inline' : 'none',
     condition: weather.type,
-    summary: escapeXml(`${reading}, ${updated}`),
+    summary: escapeXml(`${reading}, Jakarta · ${current.time.slice(11)} WIB`),
     reading: escapeXml(reading),
-    updated: escapeXml(updated),
+    updated: escapeXml(`Diperbarui ${clock.label}`),
+    hourAngle: clock.hourAngle,
+    minuteAngle: clock.minuteAngle,
     commits: renderCommits(commits),
   };
 
@@ -66,6 +69,10 @@ export function renderRoom(template, current, commits) {
   }
   if (!template.startsWith('<svg ') || !template.trimEnd().endsWith('</svg>')) {
     throw new Error('Template SVG tidak lengkap.');
+  }
+  // Validate the template before inserting literal braces from commit subjects.
+  if (/{{|}}/.test(template.replace(/{{\w+}}/g, ''))) {
+    throw new Error('Penanda template tidak valid.');
   }
   return template.replace(/{{(\w+)}}/g, (_, key) => {
     if (!Object.hasOwn(values, key)) throw new Error('Penanda template tidak dikenal.');
