@@ -818,19 +818,19 @@
           </g>
         </defs>
         <g transform="translate(253 32)">
-          <title>JavaScript</title>
+          <title>{{language1}}</title>
           <use href="#book-spine" fill="#ac533d"/>
-          <text transform="translate(2.5 8) rotate(90)" font-size="4.5">JS</text>
+          <text transform="translate(2.5 8) rotate(90)" font-size="{{size1}}">{{label1}}</text>
         </g>
         <g transform="translate(262 32)">
-          <title>TypeScript</title>
+          <title>{{language2}}</title>
           <use href="#book-spine" fill="#376b9b"/>
-          <text transform="translate(2.5 8) rotate(90)" font-size="4.5">TS</text>
+          <text transform="translate(2.5 8) rotate(90)" font-size="{{size2}}">{{label2}}</text>
         </g>
         <g transform="translate(271 32)">
-          <title>PHP</title>
+          <title>{{language3}}</title>
           <use href="#book-spine" fill="#595c9a"/>
-          <text transform="translate(2.5 8) rotate(90)" font-size="4.5">PHP</text>
+          <text transform="translate(2.5 8) rotate(90)" font-size="{{size3}}">{{label3}}</text>
         </g>
         <g transform="translate(280 32)">
           <title>Flutter</title>

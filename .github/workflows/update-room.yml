@@ -28,6 +28,10 @@ jobs:
           node-version: '24'
           package-manager-cache: false
 
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
       - name: Generate the room
         run: npm run generate
         env:

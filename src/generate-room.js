@@ -1,13 +1,17 @@
+import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { readFile, rename, unlink, writeFile } from 'node:fs/promises';
-import { pathToFileURL } from 'node:url';
-import { fetchLatestCommits } from './services/github.service.js';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
+import { fetchGitHubActivity } from './services/github.service.js';
 import { fetchJakartaWeather } from './services/weather.service.js';
 import { jakartaTime } from './utils/jakarta-time.js';
 import { mapWeather } from './utils/weather-mapper.js';
 
 const templatePath = new URL('./templates/room-template.svg', import.meta.url);
 const outputPath = new URL('../assets/room.svg', import.meta.url);
+const validator = fileURLToPath(new URL('../scripts/validate-svg.py', import.meta.url));
+const runFile = promisify(execFile);
 
 function escapeXml(text) {
   return text.replace(/[^\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, '')
@@ -45,11 +49,26 @@ function renderCommits(commits) {
       </g>`;
 }
 
-export function renderRoom(template, current, commits, timestamp = Date.now()) {
+function renderLanguageBooks(languages) {
+  const labels = { JavaScript: 'JS', TypeScript: 'TS' };
+  const titles = [...new Set([...languages, 'JavaScript', 'TypeScript', 'PHP'])].slice(0, 3);
+  const values = {};
+  for (const [index, title] of titles.entries()) {
+    const label = Array.from(Object.hasOwn(labels, title) ? labels[title] : title);
+    const short = label.length > 8 ? label.slice(0, 7).join('') + '…' : label.join('');
+    values[`language${index + 1}`] = escapeXml(title);
+    values[`label${index + 1}`] = escapeXml(short);
+    values[`size${index + 1}`] = Math.min(4.5, 22 / Array.from(short).length).toFixed(1);
+  }
+  return values;
+}
+
+export function renderRoom(template, current, commits, timestamp = Date.now(), languages = []) {
   const clock = jakartaTime(timestamp);
   const weather = mapWeather(current.weather_code);
   const reading = `${current.temperature_2m.toFixed(1)}°C · ${weather.label}`;
   const values = {
+    ...renderLanguageBooks(languages),
     theme: current.is_day === 1 ? 'day' : 'night',
     rain: weather.rain ? 'inline' : 'none',
     condition: weather.type,
@@ -82,13 +101,17 @@ export function renderRoom(template, current, commits, timestamp = Date.now()) {
 
 async function generateRoom() {
   const template = await readFile(templatePath, 'utf8');
-  const [current, commits] = await Promise.all([fetchJakartaWeather(), fetchLatestCommits()]);
-  const svg = renderRoom(template, current, commits);
+  const [current, { commits, languages }] = await Promise.all([
+    fetchJakartaWeather(),
+    fetchGitHubActivity(),
+  ]);
+  const svg = renderRoom(template, current, commits, Date.now(), languages);
 
   // Keep the old illustration intact until the new file is complete.
   const temporary = new URL(`room-${randomUUID()}.tmp`, outputPath);
   try {
     await writeFile(temporary, svg, { flag: 'wx' });
+    await runFile('python', [validator, fileURLToPath(temporary)]);
     await rename(temporary, outputPath);
   } catch (error) {
     await unlink(temporary).catch(() => {});
