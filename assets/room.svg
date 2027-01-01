@@ -2,6 +2,12 @@
   <title id="title">Yudha's Coding Sanctuary</title>
   <desc id="description">Yudha codes at two monitors in a warm wooden study overlooking Monas and the Jakarta skyline. A tabby sleeps beside the desk.</desc>
   <defs>
+    <clipPath id="editor-screen">
+      <rect x="146" y="59" width="53" height="29"/>
+    </clipPath>
+    <clipPath id="editor-viewport">
+      <rect x="146" y="63.5" width="53" height="24.5"/>
+    </clipPath>
     <clipPath id="commit-viewport">
       <rect x="88" y="63" width="35" height="23"/>
     </clipPath>
@@ -145,7 +151,83 @@
       to { transform: translateY(var(--commit-offset)); }
     }
 
+    #editor {
+      font-family: Consolas, "Liberation Mono", monospace;
+      font-size: 2.5px;
+      fill: #f4f6ff;
+      text-rendering: geometricPrecision;
+    }
+    #editor .keyword { fill: #d3a1ff; }
+    #editor .tag { fill: #79caff; }
+    #editor .string { fill: #80e4ad; }
+    #editor .name { fill: #ffda82; }
+    #editor .number { fill: #8395b5; text-anchor: end; }
+
+    /* Each line takes one 1.4s hand cycle. Scroll a row after lines 7 to 9. */
+    #editor-code { animation: editor-scroll 11.2s ease-in-out infinite; }
+    @keyframes editor-scroll {
+      0%, 35% { transform: translateY(0); }
+      37.5%, 47.5% { transform: translateY(-3.5px); }
+      50%, 60% { transform: translateY(-7px); }
+      62.5%, 87.5% { transform: translateY(-10.5px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* The caret travels with the cover, one 1.5px cell per character. */
+    #editor .cover {
+      animation: var(--typing) 11.2s steps(var(--chars)) infinite;
+    }
+    @keyframes type-5 {
+      0% { transform: translateX(0); }
+      10% { transform: translateX(31.5px); animation-timing-function: step-end; }
+      12.5%, 100% { transform: translateX(48px); }
+    }
+    @keyframes type-6 {
+      0%, 12.5% { transform: translateX(0); }
+      22.5% { transform: translateX(39px); animation-timing-function: step-end; }
+      25%, 100% { transform: translateX(48px); }
+    }
+    @keyframes type-7 {
+      0%, 25% { transform: translateX(0); }
+      35% { transform: translateX(33px); animation-timing-function: step-end; }
+      37.5%, 100% { transform: translateX(48px); }
+    }
+    @keyframes type-8 {
+      0%, 37.5% { transform: translateX(0); }
+      47.5% { transform: translateX(16.5px); animation-timing-function: step-end; }
+      50%, 100% { transform: translateX(48px); }
+    }
+    @keyframes type-9 {
+      0%, 50% { transform: translateX(0); }
+      60% { transform: translateX(6px); animation-timing-function: step-end; }
+      62.5%, 100% { transform: translateX(48px); }
+    }
+    @keyframes type-10 {
+      0%, 62.5% { transform: translateX(0); }
+      72.5% { transform: translateX(1.5px); animation-timing-function: step-end; }
+      87.5%, 100% { transform: translateX(48px); }
+    }
+    #editor .caret {
+      visibility: hidden;
+      animation: editor-active 11.2s step-end var(--start) infinite,
+                 editor-blink 0.7s step-end infinite;
+    }
+    @keyframes editor-active {
+      0% { visibility: visible; }
+      25%, 100% { visibility: hidden; }
+    }
+    @keyframes editor-blink {
+      50% { opacity: 0; }
+    }
+    #editor .typed { animation: editor-reset 11.2s linear infinite; }
+    @keyframes editor-reset {
+      0%, 87.5% { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
+      #editor-code, #editor .typed { animation: none; }
+      #editor .cover { display: none; }
       #left-hand, #right-hand, #head, #headphones, #tabby-back, #sleep-symbols,
       .fan-blades, .leaves, #lamp-glow, #falling-rain, #commit-scroll {
         animation: none;
@@ -966,49 +1048,66 @@
       <rect x="144" y="57" width="57" height="34" fill="#0a1020"/>
       <rect x="145" y="58" width="55" height="32" fill="#343b55"/>
       <rect x="145" y="59" width="55" height="31" fill="#151b30"/>
-      <rect x="146" y="59" width="53" height="29" fill="#0c1729"/>
-      <rect x="146" y="59" width="53" height="3" fill="#253450"/>
-      <path fill="#f67e75" d="M147 60h1v1h-1z"/>
-      <rect x="149" y="60" width="1" height="1" fill="#ffbd65"/>
-      <rect x="151" y="60" width="1" height="1" fill="#6bd5ac"/>
-      <rect x="166" y="60" width="12" height="1" fill="#60718e"/>
       <rect x="195" y="89" width="2" height="1" fill="#68c9ed"/>
-      <rect x="148" y="64" width="30" height="20" fill="#263656"/>
-      <rect x="149" y="65" width="28" height="12" fill="#3c5383"/>
-      <rect x="152" y="68" width="13" height="2" fill="#ffebaa"/>
-      <rect x="152" y="71" width="9" height="1" fill="#adbad8"/>
-      <rect x="152" y="73" width="6" height="2" fill="#ed9d58"/>
-      <path fill="#88acce" d="M168 69h6v6h-6z M169 68h4v1h-4z"/>
-      <rect x="149" y="78" width="8" height="5" fill="#182441"/>
-      <rect x="150" y="79" width="4" height="1" fill="#68c9ed"/>
-      <rect x="150" y="81" width="6" height="1" fill="#536788"/>
-      <rect x="159" y="78" width="8" height="5" fill="#182441"/>
-      <rect x="160" y="79" width="4" height="1" fill="#68c9ed"/>
-      <rect x="160" y="81" width="6" height="1" fill="#536788"/>
-      <rect x="169" y="78" width="8" height="5" fill="#182441"/>
-      <rect x="170" y="79" width="4" height="1" fill="#68c9ed"/>
-      <rect x="170" y="81" width="6" height="1" fill="#536788"/>
-      <rect x="180" y="64" width="2" height="1" fill="#60d7ad"/>
-      <rect x="183" y="64" width="13" height="1" fill="#8daabf"/>
-      <rect x="180" y="66" width="2" height="1" fill="#60d7ad"/>
-      <rect x="183" y="66" width="6" height="1" fill="#eaba79"/>
-      <rect x="180" y="68" width="2" height="1" fill="#60d7ad"/>
-      <rect x="183" y="68" width="4" height="1" fill="#7295da"/>
-      <rect x="180" y="70" width="2" height="1" fill="#60d7ad"/>
-      <rect x="183" y="70" width="9" height="1" fill="#8daabf"/>
-      <rect x="180" y="72" width="2" height="1" fill="#60d7ad"/>
-      <rect x="183" y="72" width="8" height="1" fill="#eaba79"/>
-      <rect x="180" y="74" width="2" height="1" fill="#60d7ad"/>
-      <rect x="183" y="74" width="12" height="1" fill="#7295da"/>
-      <rect x="180" y="76" width="2" height="1" fill="#60d7ad"/>
-      <rect x="183" y="76" width="10" height="1" fill="#8daabf"/>
-      <rect x="180" y="78" width="2" height="1" fill="#60d7ad"/>
-      <rect x="183" y="78" width="6" height="1" fill="#eaba79"/>
-      <rect x="180" y="80" width="2" height="1" fill="#60d7ad"/>
-      <rect x="183" y="80" width="10" height="1" fill="#7295da"/>
-      <rect x="180" y="82" width="2" height="1" fill="#60d7ad"/>
-      <rect x="183" y="82" width="7" height="1" fill="#8daabf"/>
-      <rect x="180" y="85" width="5" height="1" fill="#68c9ed"/>
+      <g id="editor" clip-path="url(#editor-screen)">
+        <rect x="146" y="59" width="53" height="29" fill="#0c1426"/>
+        <rect x="146" y="59" width="53" height="4.5" fill="#1b2640"/>
+        <rect x="146" y="59" width="17" height="4.5" fill="#0c1426"/>
+        <rect x="146" y="59" width="17" height=".5" fill="#68c9ed"/>
+        <path d="M149 60.5l-1 1 1 1m1-2 1 1-1 1" fill="none" stroke="#79caff" stroke-width=".5"/>
+        <text x="152" y="62.4" font-weight="bold">App.jsx</text>
+        <rect x="151.5" y="64" width=".25" height="23.5" fill="#273657"/>
+        <g clip-path="url(#editor-viewport)">
+          <g id="editor-code">
+            <text class="number" x="150.5" y="66.2">1</text>
+            <text class="number" x="150.5" y="69.7">2</text>
+            <text class="number" x="150.5" y="73.2">3</text>
+            <text class="number" x="150.5" y="76.7">4</text>
+            <text class="number" x="150.5" y="80.2">5</text>
+            <text class="number" x="150.5" y="83.7">6</text>
+            <text class="number" x="150.5" y="87.2">7</text>
+            <text class="number" x="150.5" y="90.7">8</text>
+            <text class="number" x="150.5" y="94.2">9</text>
+            <text class="number" x="150.5" y="97.7">10</text>
+            <text x="153" y="66.2" textLength="45" lengthAdjust="spacingAndGlyphs"><tspan class="keyword">export default function</tspan> <tspan class="name">App</tspan>() {</text>
+            <text x="156" y="69.7"><tspan class="keyword">const</tspan> city = <tspan class="string">"Jakarta"</tspan>;</text>
+            <text x="156" y="73.2"><tspan class="keyword">return</tspan> (</text>
+            <text x="159" y="76.7" class="tag">&lt;main&gt;</text>
+            <g class="typed">
+              <text x="162" y="80.2"><tspan class="tag">&lt;h1&gt;</tspan>{city}<tspan class="tag">&lt;/h1&gt;</tspan></text>
+              <g class="cover" style="--typing: type-5; --chars: 21; --start: 0s">
+                <rect x="153" y="77.7" width="46" height="3.5" fill="#0c1426"/>
+                <rect class="caret" x="153" y="78" width=".5" height="2.7"/>
+              </g>
+              <text x="162" y="83.7"><tspan class="tag">&lt;p&gt;</tspan><tspan class="string">Hello, world!</tspan><tspan class="tag">&lt;/p&gt;</tspan></text>
+              <g class="cover" style="--typing: type-6; --chars: 26; --start: 1.4s">
+                <rect x="153" y="81.2" width="46" height="3.5" fill="#0c1426"/>
+                <rect class="caret" x="153" y="81.5" width=".5" height="2.7"/>
+              </g>
+              <text x="162" y="87.2"><tspan class="tag">&lt;time&gt;</tspan><tspan class="name">WIB</tspan><tspan class="tag">&lt;/time&gt;</tspan></text>
+              <g class="cover" style="--typing: type-7; --chars: 22; --start: 2.8s">
+                <rect x="153" y="84.7" width="46" height="3.5" fill="#0c1426"/>
+                <rect class="caret" x="153" y="85" width=".5" height="2.7"/>
+              </g>
+              <text x="159" y="90.7"><tspan class="tag">&lt;/main&gt;</tspan></text>
+              <g class="cover" style="--typing: type-8; --chars: 11; --start: 4.2s">
+                <rect x="153" y="88.2" width="46" height="3.5" fill="#0c1426"/>
+                <rect class="caret" x="153" y="88.5" width=".5" height="2.7"/>
+              </g>
+              <text x="156" y="94.2">);</text>
+              <g class="cover" style="--typing: type-9; --chars: 4; --start: 5.6s">
+                <rect x="153" y="91.7" width="46" height="3.5" fill="#0c1426"/>
+                <rect class="caret" x="153" y="92" width=".5" height="2.7"/>
+              </g>
+              <text x="153" y="97.7">}</text>
+              <g class="cover" style="--typing: type-10; --chars: 1; --start: 7s">
+                <rect x="153" y="95.2" width="46" height="3.5" fill="#0c1426"/>
+                <rect class="caret" x="153" y="95.5" width=".5" height="2.7"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
       <ellipse cx="173" cy="73" rx="37" ry="26" fill="url(#screenlight)" opacity="0.22" shape-rendering="geometricPrecision"/>
     </g>
     <g id="pc-tower">
