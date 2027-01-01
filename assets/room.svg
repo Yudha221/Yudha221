@@ -7,6 +7,56 @@
     <radialGradient id="screenlight"><stop stop-color="#39c6fb" stop-opacity=".7"/><stop offset="1" stop-color="#39c6fb" stop-opacity="0"/></radialGradient>
     <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111b42"/><stop offset=".65" stop-color="#38528b"/><stop offset="1" stop-color="#d78183"/></linearGradient>
   </defs>
+  <style>
+    #left-hand, #right-hand {
+      animation: typing 1.4s ease-in-out infinite;
+    }
+    #right-hand {
+      animation-delay: -0.7s;
+    }
+    @keyframes typing {
+      0%, 24%, 52%, 100% { transform: translate(0, 0); }
+      12% { transform: translate(0.5px, 0.8px); }
+      38% { transform: translate(1px, 0.6px); }
+      68% { transform: translate(-0.5px, 0.8px); }
+    }
+
+    #head, #headphones {
+      transform-origin: 142px 91px;
+      animation: head-tilt 7s ease-in-out infinite;
+    }
+    @keyframes head-tilt {
+      0%, 100% { transform: rotate(0deg); }
+      28% { transform: rotate(-2deg); }
+      46% { transform: rotate(-1deg) translateY(0.6px); }
+      75% { transform: rotate(2deg); }
+    }
+
+    #tabby-back {
+      transform-origin: 37px 133px;
+      animation: breathing 3.6s ease-in-out infinite;
+    }
+    @keyframes breathing {
+      0%, 100% { transform: scaleY(1); }
+      44% { transform: scaleY(1.09); }
+    }
+
+    #sleep-symbols {
+      opacity: 0;
+      animation: drifting-zzz 4.8s ease-in-out infinite;
+    }
+    @keyframes drifting-zzz {
+      0% { opacity: 0; transform: translate(0, 0); }
+      20%, 60% { opacity: 0.85; }
+      100% { opacity: 0; transform: translate(6px, -16px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #left-hand, #right-hand, #head, #headphones, #tabby-back, #sleep-symbols {
+        animation: none;
+      }
+    }
+  </style>
   <g id="room" transform="scale(4)">
     <g id="wall">
       <rect x="0" y="0" width="300" height="150" fill="#19223a"/>
@@ -980,6 +1030,26 @@
       <rect x="184" y="93" width="1" height="1" fill="#68c9ed"/>
     </g>
     <g id="developer">
+      <g id="left-arm">
+        <g id="left-hand">
+          <path fill="#0a1020" d="M115 92h2v-1h5v2h2v5h-9z"/>
+          <path fill="#e99b64" d="M116 93h2v-1h3v2h2v3h-7z"/>
+          <path fill="#955043" d="M117 94h1v1h-1z M119 94h1v1h-1z M121 95h2v1h-2z"/>
+        </g>
+        <path fill="#0a1020" d="M115 96h9v3h2v8h-6v-2h-3v-3h-2z"/>
+        <path fill="#424b71" d="M116 97h7v3h2v6h-4v-2h-3v-3h-2z"/>
+        <path fill="#62759a" d="M116 97h7v1h-7z M117 99h1v2h-1z"/>
+      </g>
+      <g id="right-arm" transform="translate(284 0) scale(-1 1)">
+        <g id="right-hand">
+          <path fill="#0a1020" d="M115 92h2v-1h5v2h2v5h-9z"/>
+          <path fill="#e99b64" d="M116 93h2v-1h3v2h2v3h-7z"/>
+          <path fill="#955043" d="M117 94h1v1h-1z M119 94h1v1h-1z M121 95h2v1h-2z"/>
+        </g>
+        <path fill="#0a1020" d="M115 96h9v3h2v8h-6v-2h-3v-3h-2z"/>
+        <path fill="#424b71" d="M116 97h7v3h2v6h-4v-2h-3v-3h-2z"/>
+        <path fill="#62759a" d="M116 97h7v1h-7z M117 99h1v2h-1z"/>
+      </g>
       <g id="hoodie">
         <path fill="#0a1020" d="M136 89h12v3h6v2h4v2h3v3h2v6h2v10h-4v5h-38v-5h-4v-10h2v-6h2v-3h3v-2h4v-2h6z"/>
         <path fill="#424b71" d="M135 92h14v2h5v2h4v3h2v6h2v8h-5v-8h-30v8h-5v-8h2v-6h2v-3h4v-2h5z"/>
@@ -1040,10 +1110,12 @@
         <rect x="14" y="137" width="40" height="1" fill="#43243c"/>
       </g>
       <g id="tabby">
-        <path fill="#0a1020" d="M23 129v-5h3v-3h5v-2h13v2h4v3h3v6h-2v3h-25z"/>
-        <path fill="#cb713b" d="M25 129v-5h3v-2h4v-2h11v2h4v3h2v5h-2v2h-22z"/>
-        <path fill="#f7ab57" d="M29 122h4v2h-4z M33 121h9v2h-9z M43 123h3v2h-3z"/>
-        <path fill="#873836" d="M33 121h2v4h-2z M37 120h2v5h-2z M41 121h2v4h-2z M45 125h4v2h-4z"/>
+        <g id="tabby-back">
+          <path fill="#0a1020" d="M23 129v-5h3v-3h5v-2h13v2h4v3h3v6h-2v3h-25z"/>
+          <path fill="#cb713b" d="M25 129v-5h3v-2h4v-2h11v2h4v3h2v5h-2v2h-22z"/>
+          <path fill="#f7ab57" d="M29 122h4v2h-4z M33 121h9v2h-9z M43 123h3v2h-3z"/>
+          <path fill="#873836" d="M33 121h2v4h-2z M37 120h2v5h-2z M41 121h2v4h-2z M45 125h4v2h-4z"/>
+        </g>
         <path fill="#0a1020" d="M16 125v-6h2v1h2v2h6v-2h2v-1h2v6h2v6h-2v2H16v-2h-2v-6z"/>
         <path fill="#eb8c48" d="M17 125v-4h1v2h10v-2h1v4h1v6H16v-6z"/>
         <path fill="#ffbc80" d="M18 123h2v2h-2z M26 123h2v2h-2z"/>
@@ -1053,6 +1125,11 @@
         <path fill="#8c4134" d="M51 126h2v5h-2v3h-3v2H30v-2h-2v-4h5v2h12v-2h4v-4z"/>
         <path fill="#fdaf62" d="M30 131h3v3h-3z M33 133h13v2h-13z M46 131h4v2h-4z M50 127h2v4h-2z"/>
         <path fill="#ab5434" d="M36 133h2v2h-2z M41 133h2v2h-2z M47 131h2v2h-2z"/>
+      </g>
+      <g id="sleep-symbols" fill="#ffebaa">
+        <path d="M34 114h5v1h-1v1h-1v1h-1v1h3v1h-5v-1h1v-1h1v-1h1v-1h-3z"/>
+        <path d="M41 112h4v1h-1v1h-1v1h2v1h-4v-1h1v-1h1v-1h-2z"/>
+        <path d="M47 110h3v1h-1v1h1v1h-3v-1h1v-1h-1z"/>
       </g>
     </g>
   </g>
