@@ -1,12 +1,50 @@
 import { randomUUID } from 'node:crypto';
 import { readFile, rename, unlink, writeFile } from 'node:fs/promises';
+import { pathToFileURL } from 'node:url';
+import { fetchLatestCommits } from './services/github.service.js';
 import { fetchJakartaWeather } from './services/weather.service.js';
 import { mapWeather } from './utils/weather-mapper.js';
 
 const templatePath = new URL('./templates/room-template.svg', import.meta.url);
 const outputPath = new URL('../assets/room.svg', import.meta.url);
 
-function renderRoom(template, current) {
+function escapeXml(text) {
+  return text.replace(/[^\u0009\u000a\u000d\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, '')
+    .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;').replaceAll("'", '&apos;');
+}
+
+function commitSubject(message) {
+  const subject = message.split(/\r?\n/, 1)[0].trim().replace(/\s+/g, ' ');
+  const characters = Array.from(subject);
+  return characters.length > 20 ? characters.slice(0, 19).join('') + '…' : subject;
+}
+
+function renderCommits(commits) {
+  if (!commits.length) {
+    return '<text x="89" y="68" fill="#b7dcff">Belum ada commit</text>';
+  }
+
+  const rowHeight = 8;
+  const rows = commits.map(({ sha, message }, index) => {
+    const y = 66 + index * rowHeight;
+    return `<g class="commit">
+            <text x="89" y="${y}" fill="#ffbd65">${escapeXml(sha.slice(0, 7))}</text>
+            <text x="89" y="${y + 3.5}" fill="#b7dcff">${escapeXml(commitSubject(message))}</text>
+          </g>`;
+  }).join('\n          ');
+  const height = commits.length * rowHeight;
+  const list = `<g id="commit-list">\n          ${rows}\n        </g>`;
+  if (height <= 23) return list;
+
+  // Repeat the same list once so the end of the animation matches its start.
+  return `<g id="commit-scroll" style="--commit-offset: -${height}px">
+        ${list}
+        <use href="#commit-list" y="${height}"/>
+      </g>`;
+}
+
+export function renderRoom(template, current, commits) {
   const weather = mapWeather(current.weather_code);
   const reading = `${current.temperature_2m.toFixed(1)}°C · ${weather.label}`;
   const updated = `Jakarta · ${current.time.slice(11)} WIB`;
@@ -14,30 +52,31 @@ function renderRoom(template, current) {
     theme: current.is_day === 1 ? 'day' : 'night',
     rain: weather.rain ? 'inline' : 'none',
     condition: weather.type,
-    summary: `${reading}, ${updated}`,
-    reading,
-    updated,
+    summary: escapeXml(`${reading}, ${updated}`),
+    reading: escapeXml(reading),
+    updated: escapeXml(updated),
+    commits: renderCommits(commits),
   };
 
-  // Only validated numbers, local time and predefined labels enter the SVG.
-  let svg = template;
-  for (const [key, value] of Object.entries(values)) {
+  for (const key of Object.keys(values)) {
     const marker = `{{${key}}}`;
-    if (svg.indexOf(marker) === -1 || svg.indexOf(marker) !== svg.lastIndexOf(marker)) {
+    if (template.indexOf(marker) === -1 || template.indexOf(marker) !== template.lastIndexOf(marker)) {
       throw new Error(`Penanda template ${marker} harus muncul tepat satu kali.`);
     }
-    svg = svg.replace(marker, value);
   }
-  if (!svg.startsWith('<svg ') || !svg.trimEnd().endsWith('</svg>') || svg.includes('{{')) {
+  if (!template.startsWith('<svg ') || !template.trimEnd().endsWith('</svg>')) {
     throw new Error('Template SVG tidak lengkap.');
   }
-  return svg;
+  return template.replace(/{{(\w+)}}/g, (_, key) => {
+    if (!Object.hasOwn(values, key)) throw new Error('Penanda template tidak dikenal.');
+    return values[key];
+  });
 }
 
 async function generateRoom() {
   const template = await readFile(templatePath, 'utf8');
-  const current = await fetchJakartaWeather();
-  const svg = renderRoom(template, current);
+  const [current, commits] = await Promise.all([fetchJakartaWeather(), fetchLatestCommits()]);
+  const svg = renderRoom(template, current, commits);
 
   // Keep the old illustration intact until the new file is complete.
   const temporary = new URL(`room-${randomUUID()}.tmp`, outputPath);
@@ -48,10 +87,12 @@ async function generateRoom() {
     await unlink(temporary).catch(() => {});
     throw error;
   }
-  console.log(`assets/room.svg diperbarui dari Open-Meteo untuk ${current.time} WIB.`);
+  console.log(`assets/room.svg diperbarui dengan ${commits.length} commit dan cuaca ${current.time} WIB.`);
 }
 
-generateRoom().catch((error) => {
-  console.error(`Gagal membuat SVG: ${error.message}`);
-  process.exitCode = 1;
-});
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
+  generateRoom().catch((error) => {
+    console.error(`Gagal membuat SVG: ${error.message}`);
+    process.exitCode = 1;
+  });
+}
