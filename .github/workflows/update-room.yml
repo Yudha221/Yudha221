@@ -1,0 +1,56 @@
+name: Update Developer Room
+
+on:
+  schedule:
+    - cron: '15 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-room-main
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main' && github.event.repository.default_branch == 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          token: ${{ github.token }}
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Generate the room
+        run: npm run generate
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Validate the generated SVG
+        run: npm run validate:svg
+
+      - name: Publish only a changed room SVG
+        shell: bash
+        run: |
+          git add -- assets/room.svg
+          changed=$(git diff --cached --name-only -- assets/room.svg)
+          if [[ -z "$changed" ]]; then
+            echo "The room SVG is unchanged."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update developer room" -- assets/room.svg
+          git push origin HEAD:refs/heads/main

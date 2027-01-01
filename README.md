@@ -1,33 +1,18 @@
-## Hi, I'm Yudha!👋
+![Yudha's Coding Sanctuary](./assets/room.svg)
 
-🚀 Front-End Developer dan mobile developer | Fresh Graduate
+# Hi, I'm Yudha!
 
-🎓 Fresh Graduate from University of Gunadarma
+I'm a front-end and mobile developer and a recent graduate of the University of Gunadarma. I enjoy UI/UX design and building clean, modern web interfaces.
 
-💻 Passionate about Front-End Development, mobile developer, UI/UX, and building clean, modern web interfaces.
+I learn by building projects, experimenting with new technologies, and contributing to open source. I'm currently improving my skills in Flutter, React.js, Next.js, Tailwind CSS, and GSAP animations.
 
-🌱 Currently improving my skills in flutter, React.js, Next.js, Tailwind CSS, and GSAP animations.
+## Yudha's Coding Sanctuary
 
-📚 Love learning through projects, experimenting with new tech, and contributing to open-source.
+My latest GitHub commits scroll across the left monitor, and the right monitor shows an animated code editor. The bookshelf highlights the programming languages I use. The window shows Jakarta's weather and the last update time in Western Indonesian Time (WIB).
 
-🛠️ Tech Stack
+## Tech stack
 
-Languages: JavaScript, TypeScript, PHP
-Frameworks & Libraries: flutter, React.js, Next.js, Tailwind CSS, GSAP
-Tools: Git, GitHub, Vercel, Figma
-
-Backend: Node.js (basic), MySQL, MongoDB (basic), BUN (basic)
-<!--
-**Yudha221/Yudha221** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+- **Languages** — JavaScript, TypeScript, PHP
+- **Frameworks and libraries** — Flutter, React.js, Next.js, Tailwind CSS, GSAP
+- **Tools** — Git, GitHub, Vercel, Figma
+- **Backend and databases** — Node.js (basic), MySQL, MongoDB (basic), Bun (basic)
