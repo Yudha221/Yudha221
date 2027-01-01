@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { renderRoom } from '../src/generate-room.js';
-import { fetchLatestCommits } from '../src/services/github.service.js';
+import { fetchGitHubActivity, fetchLatestCommits } from '../src/services/github.service.js';
 
 const template = await readFile(new URL('../src/templates/room-template.svg', import.meta.url), 'utf8');
 const weather = { temperature_2m: 25, time: '2026-01-01T21:00', weather_code: 61, is_day: 0 };
@@ -50,6 +50,28 @@ test('paginates repositories and commits, skips automation and duplicates, sorts
   });
   const results = await fetchLatestCommits();
   assert.deepEqual(results.map(item => item.sha), [8, 7, 6, 5, 4].map(day => commit(day).sha));
+});
+
+test('ranks languages from public repositories and fills unused books with defaults', async t => {
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.pathname === '/users/Yudha221/repos') {
+      return Response.json([
+        { ...repo('app'), language: 'TypeScript' },
+        { ...repo('one'), language: 'Python' },
+        { ...repo('two'), language: 'Python' },
+        { ...repo('private'), private: true, language: 'Ruby' },
+        { ...repo('empty'), language: null },
+      ]);
+    }
+    return Response.json([]);
+  });
+  const { commits, languages } = await fetchGitHubActivity();
+  assert.deepEqual(languages, ['Python', 'TypeScript']);
+  const svg = renderRoom(template, weather, commits, undefined, languages);
+  assert.deepEqual([...svg.matchAll(/<title>([^<]+)<\/title>/g)].slice(0, 3).map(m => m[1]),
+    ['Python', 'TypeScript', 'JavaScript']);
+  assert.ok(svg.includes('>TS</text>'));
+  assert.ok(svg.includes('>JS</text>'));
 });
 
 test('renders clipped, escaped subjects and preserves the weather and theme', () => {

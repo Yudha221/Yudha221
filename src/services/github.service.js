@@ -82,8 +82,9 @@ async function collectCommits(repo, commits) {
   }
 }
 
-export async function fetchLatestCommits() {
+export async function fetchGitHubActivity() {
   const commits = new Map();
+  const languages = new Map();
   for await (const repos of pages(`/users/${account}/repos`, { type: 'owner' })) {
     for (const repo of repos) {
       if (typeof repo?.private !== 'boolean' || typeof repo.owner?.login !== 'string' ||
@@ -95,8 +96,19 @@ export async function fetchLatestCommits() {
       if (typeof repo.default_branch !== 'string' || !repo.default_branch) {
         throw new Error('Default branch GitHub tidak valid.');
       }
+      if (typeof repo.language === 'string' && repo.language.trim()) {
+        const language = repo.language.trim();
+        languages.set(language, (languages.get(language) ?? 0) + 1);
+      }
       await collectCommits(repo, commits);
     }
   }
-  return [...commits.values()].sort((a, b) => b.date - a.date).slice(0, limit);
+  return {
+    commits: [...commits.values()].sort((a, b) => b.date - a.date).slice(0, limit),
+    languages: [...languages.keys()].sort((a, b) => languages.get(b) - languages.get(a) || a.localeCompare(b)),
+  };
+}
+
+export async function fetchLatestCommits() {
+  return (await fetchGitHubActivity()).commits;
 }
