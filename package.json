@@ -1,0 +1,8 @@
+{
+  "name": "yudha221",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node src/generate-room.js"
+  }
+}
