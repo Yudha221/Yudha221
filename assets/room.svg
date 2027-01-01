@@ -1,17 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" data-theme="day" width="1200" height="600" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet" shape-rendering="crispEdges" role="img" aria-labelledby="title description">
   <title id="title">Yudha's Coding Sanctuary</title>
-  <desc id="description">Yudha codes at two monitors in a warm wooden study overlooking Monas and the Jakarta skyline at night. A tabby sleeps beside the desk.</desc>
+  <desc id="description">Yudha codes at two monitors in a warm wooden study overlooking Monas and the Jakarta skyline. A tabby sleeps beside the desk.</desc>
   <defs>
     <radialGradient id="amber"><stop stop-color="#ff922c" stop-opacity=".7"/><stop offset="1" stop-color="#ff922c" stop-opacity="0"/></radialGradient>
     <radialGradient id="moonlight"><stop stop-color="#83bbff" stop-opacity=".7"/><stop offset="1" stop-color="#83bbff" stop-opacity="0"/></radialGradient>
     <radialGradient id="screenlight"><stop stop-color="#39c6fb" stop-opacity=".7"/><stop offset="1" stop-color="#39c6fb" stop-opacity="0"/></radialGradient>
     <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111b42"/><stop offset=".65" stop-color="#38528b"/><stop offset="1" stop-color="#d78183"/></linearGradient>
+    <linearGradient id="daylight" x2="1" y2="0.6">
+      <stop stop-color="#fff1ce" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#b8dcff" stop-opacity="0.18"/>
+    </linearGradient>
     <clipPath id="window-glass">
       <rect x="19" y="16" width="90" height="60"/>
     </clipPath>
     <path id="rain-streaks" d="M23 3v3 M28 21v2 M34 13v3 M39 5v2 M44 26v3 M49 17v3 M54 1v2 M60 10v3 M65 22v3 M70 4v3 M75 14v2 M80 25v3 M86 8v2 M91 18v3 M96 1v3 M101 23v2 M106 12v3"/>
   </defs>
   <style>
+    svg[data-theme="night"] {
+      --sky-top: #111b42;
+      --sky-middle: #38528b;
+      --sky-horizon: #d78183;
+      --city-light: 1;
+      --ambient-light: 0.7;
+      --lamp-low: 0.48;
+      --lamp-high: 0.6;
+    }
+    svg[data-theme="day"] {
+      --sky-top: #429ce8;
+      --sky-middle: #8dd7ff;
+      --sky-horizon: #fff2cd;
+      --city-light: 0.25;
+      --ambient-light: 0.24;
+      --lamp-low: 0.22;
+      --lamp-high: 0.32;
+    }
+
+    #day-sky, #daylight-room { display: none; }
+    svg[data-theme="day"] #night-sky { display: none; }
+    svg[data-theme="day"] #day-sky,
+    svg[data-theme="day"] #daylight-room { display: inline; }
+
+    #sky stop:first-child { stop-color: var(--sky-top); }
+    #sky stop:nth-child(2) { stop-color: var(--sky-middle); }
+    #sky stop:last-child { stop-color: var(--sky-horizon); }
+    #amber stop:first-child, #screenlight stop:first-child {
+      stop-opacity: var(--ambient-light);
+    }
+    #skyline [fill="#79a8d5"], #skyline [fill="#f1af67"],
+    #skyline [fill="#8ce1eb"], #skyline [fill="#ff7875"],
+    #skyline [fill="#ff7d72"] {
+      opacity: var(--city-light);
+    }
+    svg[data-theme="day"] #skyline [fill="#25345b"] { fill: #6989a8; }
+    svg[data-theme="day"] #skyline [fill="#111a33"] { fill: #3a5878; }
+
     #left-hand, #right-hand {
       animation: typing 1.4s ease-in-out infinite;
     }
@@ -77,11 +119,12 @@
     }
 
     #lamp-glow {
+      opacity: var(--lamp-low);
       animation: ambient-glow 6s ease-in-out infinite;
     }
     @keyframes ambient-glow {
-      0%, 100% { opacity: 0.48; }
-      50% { opacity: 0.6; }
+      0%, 100% { opacity: var(--lamp-low); }
+      50% { opacity: var(--lamp-high); }
     }
 
     #falling-rain {
@@ -391,12 +434,20 @@
       <rect x="241" y="147" width="2" height="2" fill="#b97150"/>
       <rect x="245" y="147" width="2" height="2" fill="#b97150"/>
     </g>
+    <rect id="daylight-room" x="0" y="0" width="300" height="150" fill="url(#daylight)"/>
     <g id="jakarta-window">
       <rect x="16" y="13" width="96" height="66" fill="#0a1020"/>
       <rect x="17" y="14" width="94" height="64" fill="#75402f"/>
       <rect x="18" y="15" width="92" height="62" fill="#482535"/>
       <rect x="17" y="14" width="94" height="1" fill="#c07542"/>
       <rect x="19" y="16" width="90" height="60" fill="url(#sky)"/>
+      <g id="day-sky">
+        <g id="sun">
+          <path fill="#ffdb70" d="M34 22h6v1h2v2h2v7h-2v2h-2v1h-6v-1h-2v-2h-2v-7h2v-2h2z"/>
+          <path fill="#fff7bf" d="M34 23h6v1h1v2h2v5h-2v2h-2v1h-5v-1h-1v-2h-2v-5h2v-2h1z"/>
+        </g>
+        <path fill="#f4fcff" d="M20 38h5v-2h5v2h6v1H20z M73 31h6v-2h4v-2h6v2h4v2h5v1H73z"/>
+      </g>
       <g id="night-sky">
         <rect x="53" y="17" width="1" height="1" fill="#9da8d0"/>
         <rect x="44" y="27" width="1" height="1" fill="#ebddc8"/>
