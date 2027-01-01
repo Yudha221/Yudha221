@@ -2,6 +2,9 @@
   <title id="title">Yudha's Coding Sanctuary</title>
   <desc id="description">Yudha codes at two monitors in a warm wooden study overlooking Monas and the Jakarta skyline. A tabby sleeps beside the desk.</desc>
   <defs>
+    <clipPath id="commit-viewport">
+      <rect x="88" y="63" width="35" height="23"/>
+    </clipPath>
     <radialGradient id="amber"><stop stop-color="#ff922c" stop-opacity=".7"/><stop offset="1" stop-color="#ff922c" stop-opacity="0"/></radialGradient>
     <radialGradient id="moonlight"><stop stop-color="#83bbff" stop-opacity=".7"/><stop offset="1" stop-color="#83bbff" stop-opacity="0"/></radialGradient>
     <radialGradient id="screenlight"><stop stop-color="#39c6fb" stop-opacity=".7"/><stop offset="1" stop-color="#39c6fb" stop-opacity="0"/></radialGradient>
@@ -135,9 +138,16 @@
       to { transform: translateY(0); }
     }
 
+    #commit-scroll {
+      animation: scroll-commits 18s linear infinite;
+    }
+    @keyframes scroll-commits {
+      to { transform: translateY(var(--commit-offset)); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       #left-hand, #right-hand, #head, #headphones, #tabby-back, #sleep-symbols,
-      .fan-blades, .leaves, #lamp-glow, #falling-rain {
+      .fan-blades, .leaves, #lamp-glow, #falling-rain, #commit-scroll {
         animation: none;
       }
     }
@@ -628,19 +638,19 @@
         <rect x="43" y="69" width="27" height="2" fill="#1b2032"/>
         <rect x="44" y="71" width="25" height="1" fill="#dda468"/>
       </g>
-      <g id="rain" display="none" clip-path="url(#window-glass)" stroke="#b7dcff" opacity="0.34">
+      <g id="rain" display="inline" clip-path="url(#window-glass)" stroke="#b7dcff" opacity="0.34">
         <g id="falling-rain">
           <use href="#rain-streaks" y="16"/>
           <use href="#rain-streaks" y="46"/>
           <use href="#rain-streaks" y="76"/>
         </g>
       </g>
-      <g id="weather" data-condition="cloudy" font-family="sans-serif" text-anchor="middle">
-        <title id="weather-label">31.9°C · Berawan, Jakarta · 14:45 WIB</title>
+      <g id="weather" data-condition="rainy" font-family="sans-serif" text-anchor="middle">
+        <title id="weather-label">30.9°C · Gerimis, Jakarta · 15:15 WIB</title>
         <rect x="68" y="17" width="37" height="12" fill="#0a1020" opacity="0.9"/>
         <rect x="69" y="18" width="35" height="1" fill="#c07542"/>
-        <text x="86.5" y="23" font-size="3.6" font-weight="bold" fill="#ffebaa">31.9°C · Berawan</text>
-        <text x="86.5" y="27" font-size="3" fill="#b7dcff">Jakarta · 14:45 WIB</text>
+        <text x="86.5" y="23" font-size="3.6" font-weight="bold" fill="#ffebaa">30.9°C · Gerimis</text>
+        <text x="86.5" y="27" font-size="3" fill="#b7dcff">Jakarta · 15:15 WIB</text>
       </g>
       <path fill="#0a1020" d="M63 16h4v60h-4z M19 47h90v3h-90z"/>
       <path fill="#495274" d="M64 16h1v60h-1z M19 47h90v1h-90z"/>
@@ -961,45 +971,35 @@
       <path fill="#f67e75" d="M88 60h1v1h-1z"/>
       <rect x="90" y="60" width="1" height="1" fill="#ffbd65"/>
       <rect x="92" y="60" width="1" height="1" fill="#6bd5ac"/>
-      <rect x="107" y="60" width="12" height="1" fill="#60718e"/>
+      <text x="96" y="61.5" fill="#b7dcff" font-family="monospace" font-size="2.6">git log</text>
       <rect x="136" y="89" width="2" height="1" fill="#68c9ed"/>
-      <rect x="87" y="62" width="5" height="26" fill="#182942"/>
-      <rect x="89" y="64" width="1" height="1" fill="#536582"/>
-      <rect x="94" y="64" width="5" height="1" fill="#ef85ae"/>
-      <rect x="100" y="64" width="9" height="1" fill="#60d9f7"/>
-      <rect x="110" y="64" width="3" height="1" fill="#eed39e"/>
-      <rect x="89" y="66" width="1" height="1" fill="#536582"/>
-      <rect x="96" y="66" width="5" height="1" fill="#ef85ae"/>
-      <rect x="102" y="66" width="4" height="1" fill="#7ee1ae"/>
-      <rect x="107" y="66" width="8" height="1" fill="#eed39e"/>
-      <rect x="89" y="68" width="1" height="1" fill="#536582"/>
-      <rect x="96" y="68" width="6" height="1" fill="#60d9f7"/>
-      <rect x="103" y="68" width="10" height="1" fill="#b694ff"/>
-      <rect x="89" y="70" width="1" height="1" fill="#536582"/>
-      <rect x="98" y="70" width="4" height="1" fill="#ef85ae"/>
-      <rect x="103" y="70" width="7" height="1" fill="#60d9f7"/>
-      <rect x="111" y="70" width="3" height="1" fill="#eed39e"/>
-      <rect x="115" y="70" width="9" height="1" fill="#7ee1ae"/>
-      <rect x="89" y="72" width="1" height="1" fill="#536582"/>
-      <rect x="100" y="72" width="6" height="1" fill="#60d9f7"/>
-      <rect x="107" y="72" width="6" height="1" fill="#ef85ae"/>
-      <rect x="114" y="72" width="8" height="1" fill="#b694ff"/>
-      <rect x="89" y="74" width="1" height="1" fill="#536582"/>
-      <rect x="100" y="74" width="8" height="1" fill="#7ee1ae"/>
-      <rect x="109" y="74" width="11" height="1" fill="#eed39e"/>
-      <rect x="89" y="76" width="1" height="1" fill="#536582"/>
-      <rect x="98" y="76" width="3" height="1" fill="#eed39e"/>
-      <rect x="89" y="78" width="1" height="1" fill="#536582"/>
-      <rect x="96" y="78" width="6" height="1" fill="#ef85ae"/>
-      <rect x="103" y="78" width="9" height="1" fill="#b694ff"/>
-      <rect x="89" y="80" width="1" height="1" fill="#536582"/>
-      <rect x="98" y="80" width="7" height="1" fill="#60d9f7"/>
-      <rect x="106" y="80" width="5" height="1" fill="#7ee1ae"/>
-      <rect x="112" y="80" width="10" height="1" fill="#eed39e"/>
-      <rect x="89" y="82" width="1" height="1" fill="#536582"/>
-      <rect x="96" y="82" width="4" height="1" fill="#eed39e"/>
-      <rect x="89" y="84" width="1" height="1" fill="#536582"/>
-      <rect x="94" y="84" width="2" height="1" fill="#ef85ae"/>
+      <g id="latest-commits" clip-path="url(#commit-viewport)" font-family="monospace" font-size="2.7">
+        <g id="commit-scroll" style="--commit-offset: -40px">
+        <g id="commit-list">
+          <g class="commit">
+            <text x="89" y="66" fill="#ffbd65">f6eedfd</text>
+            <text x="89" y="69.5" fill="#b7dcff">update</text>
+          </g>
+          <g class="commit">
+            <text x="89" y="74" fill="#ffbd65">e5ac09f</text>
+            <text x="89" y="77.5" fill="#b7dcff">Merge pull request …</text>
+          </g>
+          <g class="commit">
+            <text x="89" y="82" fill="#ffbd65">2b50615</text>
+            <text x="89" y="85.5" fill="#b7dcff">fix</text>
+          </g>
+          <g class="commit">
+            <text x="89" y="90" fill="#ffbd65">ac69c2c</text>
+            <text x="89" y="93.5" fill="#b7dcff">update cv</text>
+          </g>
+          <g class="commit">
+            <text x="89" y="98" fill="#ffbd65">9c9c07b</text>
+            <text x="89" y="101.5" fill="#b7dcff">update rombak websi…</text>
+          </g>
+        </g>
+        <use href="#commit-list" y="40"/>
+      </g>
+      </g>
       <rect x="87" y="87" width="53" height="1" fill="#365e9f"/>
       <ellipse cx="114" cy="73" rx="37" ry="26" fill="url(#screenlight)" opacity="0.22" shape-rendering="geometricPrecision"/>
     </g>
