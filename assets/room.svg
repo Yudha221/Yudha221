@@ -720,19 +720,19 @@
         <rect x="43" y="69" width="27" height="2" fill="#1b2032"/>
         <rect x="44" y="71" width="25" height="1" fill="#dda468"/>
       </g>
-      <g id="rain" display="none" clip-path="url(#window-glass)" stroke="#b7dcff" opacity="0.34">
+      <g id="rain" display="inline" clip-path="url(#window-glass)" stroke="#b7dcff" opacity="0.34">
         <g id="falling-rain">
           <use href="#rain-streaks" y="16"/>
           <use href="#rain-streaks" y="46"/>
           <use href="#rain-streaks" y="76"/>
         </g>
       </g>
-      <g id="weather" data-condition="cloudy" font-family="sans-serif" text-anchor="middle">
-        <title id="weather-label">29.6°C · Berawan, Jakarta · 09:45 WIB</title>
+      <g id="weather" data-condition="rainy" font-family="sans-serif" text-anchor="middle">
+        <title id="weather-label">28.4°C · Gerimis, Jakarta · 17:45 WIB</title>
         <rect x="68" y="17" width="37" height="12" fill="#0a1020" opacity="0.9"/>
         <rect x="69" y="18" width="35" height="1" fill="#c07542"/>
-        <text x="86.5" y="23" font-size="3.6" font-weight="bold" fill="#ffebaa">29.6°C · Berawan</text>
-        <text x="86.5" y="27" font-size="3" fill="#b7dcff">Diperbarui 09:54 WIB</text>
+        <text x="86.5" y="23" font-size="3.6" font-weight="bold" fill="#ffebaa">28.4°C · Gerimis</text>
+        <text x="86.5" y="27" font-size="3" fill="#b7dcff">Diperbarui 17:47 WIB</text>
       </g>
       <path fill="#0a1020" d="M63 16h4v60h-4z M19 47h90v3h-90z"/>
       <path fill="#495274" d="M64 16h1v60h-1z M19 47h90v1h-90z"/>
@@ -775,8 +775,8 @@
       <path fill="#433044" d="M220 19h1v1h-1z M215 20h11v1h-11z M213 21h15v1h-15z M212 22h17v1h-17z M211 23h19v1h-19z M210 24h21v1h-21z M210 25h21v1h-21z M209 26h23v1h-23z M209 27h23v1h-23z M208 28h25v1h-25z M208 29h25v1h-25z M208 30h25v1h-25z M208 31h25v1h-25z M208 32h25v1h-25z M208 33h25v1h-25z M208 34h25v1h-25z M209 35h23v1h-23z M209 36h23v1h-23z M210 37h21v1h-21z M210 38h21v1h-21z M211 39h19v1h-19z M212 40h17v1h-17z M213 41h15v1h-15z M215 42h11v1h-11z M220 43h1v1h-1z"/>
       <path fill="#e1bd8b" d="M220 20h1v1h-1z M215 21h11v1h-11z M214 22h13v1h-13z M212 23h17v1h-17z M212 24h17v1h-17z M211 25h19v1h-19z M210 26h21v1h-21z M210 27h21v1h-21z M209 28h23v1h-23z M209 29h23v1h-23z M209 30h23v1h-23z M209 31h23v1h-23z M209 32h23v1h-23z M209 33h23v1h-23z M209 34h23v1h-23z M210 35h21v1h-21z M210 36h21v1h-21z M211 37h19v1h-19z M212 38h17v1h-17z M212 39h17v1h-17z M214 40h13v1h-13z M215 41h11v1h-11z M220 42h1v1h-1z"/>
       <path fill="#61353b" d="M219 21h2v2h-2z M219 39h2v2h-2z M210 30h2v2h-2z M228 30h2v2h-2z M215 22h1v1h-1z M225 22h1v1h-1z M215 39h1v1h-1z M225 39h1v1h-1z"/>
-      <path id="hour-hand" fill="#0a1020" d="M219 26h2v5h-2z" transform="rotate(297 220 31)"/>
-      <path id="minute-hand" fill="#0a1020" d="M219 24h2v7h-2z" transform="rotate(324 220 31)"/>
+      <path id="hour-hand" fill="#0a1020" d="M219 26h2v5h-2z" transform="rotate(533.5 220 31)"/>
+      <path id="minute-hand" fill="#0a1020" d="M219 24h2v7h-2z" transform="rotate(282 220 31)"/>
       <rect x="219" y="30" width="2" height="2" fill="#b34c37"/>
     </g>
     <g id="bookshelf">
